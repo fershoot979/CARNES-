@@ -1,0 +1,16 @@
+{
+  "name": "Carnes M&M Supermercado",
+  "short_name": "Carnes M&M",
+  "description": "Catálogo digital con carrito para Carnes M&M.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#7A0F21",
+  "icons": [
+    {
+      "src": "assets/logo-carnes-mm.png",
+      "sizes": "540x143",
+      "type": "image/png"
+    }
+  ]
+}

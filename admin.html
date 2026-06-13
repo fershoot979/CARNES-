@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel administrador Carnes M&M para agregar mercancía y productos." />
+  <title>Carnes M&M | Admin</title>
+  <link rel="icon" href="assets/logo-carnes-mm.png" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-page="admin">
+  <div class="top-strip admin-strip">
+    <p>Panel privado: solo personal autorizado puede agregar o borrar mercancía.</p>
+    <a href="productos.html">Ver catálogo</a>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Carnes M&M inicio">
+        <img src="assets/logo-carnes-mm.png" alt="Logo oficial Carnes M&M" />
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a class="active" href="admin.html">Admin</a>
+      </div>
+
+      <button class="cart-button" id="openCart" aria-label="Abrir carrito">
+        <span class="cart-icon" aria-hidden="true">▰</span>
+        <span>Carrito</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero section-shell admin-hero">
+      <div>
+        <span class="eyebrow">Dashboard administrador</span>
+        <h1>Gestión de mercancía Carnes M&M</h1>
+        <p>Este panel separa la parte administrativa del catálogo público. El cliente compra; el equipo autorizado administra.</p>
+      </div>
+      <div class="admin-status-card" id="adminStatusCard">
+        <span>Estado</span>
+        <strong id="adminStatusText">Acceso bloqueado</strong>
+      </div>
+    </section>
+
+    <section class="admin-login section-shell" id="adminLoginPanel">
+      <div class="login-card">
+        <span class="eyebrow">Acceso privado</span>
+        <h2>Iniciar sesión como admin</h2>
+        <form id="adminLoginForm" class="login-form">
+          <label for="adminCode">Clave de administrador</label>
+          <input id="adminCode" type="password" placeholder="Ingresa la clave" autocomplete="current-password" required />
+          <button class="btn primary full" type="submit">Entrar al dashboard</button>
+          <small>Clave de prueba: <strong>MMADMIN2026</strong></small>
+        </form>
+      </div>
+      <div class="login-benefits">
+        <article>
+          <strong>Protección visual</strong>
+          <span>Oculta formularios a usuarios comunes.</span>
+        </article>
+        <article>
+          <strong>Productos locales</strong>
+          <span>Guarda mercancía nueva en el navegador.</span>
+        </article>
+        <article>
+          <strong>Escalable</strong>
+          <span>Listo para backend, base de datos y roles.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-dashboard section-shell" id="adminDashboard" hidden>
+      <div class="admin-toolbar">
+        <div>
+          <span class="eyebrow">Mercancía</span>
+          <h2>Agregar productos al catálogo</h2>
+          <p>Los productos agregados aquí aparecerán en la página de productos en este mismo navegador.</p>
+        </div>
+        <button class="btn ghost-dark" id="adminLogout" type="button">Cerrar sesión</button>
+      </div>
+
+      <div class="admin-layout">
+        <form class="admin-form" id="adminForm">
+          <div>
+            <label for="adminName">Nombre del producto</label>
+            <input id="adminName" required placeholder="Ej. Milanesa de res" />
+          </div>
+          <div>
+            <label for="adminArea">Área</label>
+            <select id="adminArea" required></select>
+          </div>
+          <div>
+            <label for="adminPrice">Precio</label>
+            <input id="adminPrice" type="number" min="1" step="0.01" required placeholder="129.90" />
+          </div>
+          <div>
+            <label for="adminUnit">Unidad</label>
+            <input id="adminUnit" required placeholder="kg, pza, paquete..." />
+          </div>
+          <div>
+            <label for="adminStock">Stock</label>
+            <input id="adminStock" type="number" min="0" value="10" required />
+          </div>
+          <div>
+            <label for="adminBadge">Etiqueta</label>
+            <input id="adminBadge" placeholder="Nuevo, Promo, Fresco..." />
+          </div>
+          <div class="full-row">
+            <label for="adminDescription">Descripción</label>
+            <textarea id="adminDescription" rows="3" placeholder="Descripción breve para el cliente"></textarea>
+          </div>
+          <div class="admin-actions full-row">
+            <button class="btn primary" type="submit">Agregar al catálogo</button>
+            <button class="btn ghost-dark" id="exportProducts" type="button">Exportar productos</button>
+            <button class="btn danger" id="resetCustomProducts" type="button">Borrar agregados</button>
+          </div>
+        </form>
+
+        <aside class="admin-list-panel">
+          <div class="admin-list-heading">
+            <span class="eyebrow">Inventario agregado</span>
+            <h3>Productos nuevos</h3>
+            <p id="customProductsCount">0 productos agregados</p>
+          </div>
+          <div class="custom-products-list" id="customProductsList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">Tu pedido</span>
+        <h2>Carrito M&M</h2>
+      </div>
+      <button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div><span>Envío</span><strong id="cartDelivery">$0.00</strong></div>
+      <div class="total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <a class="btn primary full" href="productos.html#checkout-section">Continuar al pago</a>
+      <button class="btn ghost-dark full" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div>
+      <strong>Carnes M&M</strong>
+      <p>Panel administrativo separado del sitio público.</p>
+    </div>
+  </footer>
+</body>
+</html>

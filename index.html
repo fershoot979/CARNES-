@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carnes M&M: supermercado local moderno con catálogo digital, pedidos, pago y entrega." />
+  <title>Carnes M&M | Inicio</title>
+  <link rel="icon" href="assets/logo-carnes-mm.png" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-page="home">
+  <div class="top-strip">
+    <p>Compra fresco, rápido y sin vueltas. Recoge en tienda o pide envío a domicilio.</p>
+    <a href="productos.html">Crear pedido</a>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Carnes M&M inicio">
+        <img src="assets/logo-carnes-mm.png" alt="Logo oficial Carnes M&M" />
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="admin.html">Admin</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Tienda</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <button class="cart-button" id="openCart" aria-label="Abrir carrito">
+        <span class="cart-icon" aria-hidden="true">▰</span>
+        <span>Carrito</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content reveal visible">
+        <span class="eyebrow">Tu supermercado local con experiencia premium</span>
+        <h1>Carnes M&M: El súper de confianza, ahora con compra digital.</h1>
+        
+        <div class="hero-actions">
+          <a class="btn primary" href="productos.html">Ver productos</a>
+          <a class="btn ghost" href="admin.html">Panel admin</a>
+        </div>
+        <div class="trust-row" aria-label="Beneficios principales">
+          <span>Productos frescos</span>
+          <span>Pago flexible</span>
+          <span>Recoger en tienda</span>
+          <span>Envío disponible</span>
+        </div>
+      </div>
+      <aside class="hero-card reveal visible" aria-label="Resumen de pedido rápido">
+        <div class="hero-card-header">
+          <span>Pedido express</span>
+          <strong id="liveClock">Hoy</strong>
+        </div>
+        <div class="hero-card-body">
+          <div>
+            <small>Promoción sugerida</small>
+            <strong>Paquete asador M&M</strong>
+          </div>
+          <p>Arma tu carrito, elige entrega y paga en efectivo, tarjeta, transferencia o PayPal.</p>
+          <a href="productos.html" class="mini-link">Empezar pedido</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dashboard-grid section-shell reveal" aria-label="Dashboards del sitio">
+      <article class="dashboard-card big-card">
+        <span class="dashboard-number">01</span>
+        <h2>Inicio</h2>
+        <p>Presentación de Carnes M&M, servicios, fotos reales de tienda y contacto.</p>
+        <a href="index.html">Estás aquí</a>
+      </article>
+      <article class="dashboard-card">
+        <span class="dashboard-number">02</span>
+        <h2>Productos</h2>
+        <p>Catálogo, búsqueda, filtros, carrito y checkout.</p>
+        <a href="productos.html">Ir a productos</a>
+      </article>
+      <article class="dashboard-card">
+        <span class="dashboard-number">03</span>
+        <h2>Admin</h2>
+        <p>Acceso privado para agregar mercancía y controlar productos agregados.</p>
+        <a href="admin.html">Entrar al admin</a>
+      </article>
+    </section>
+
+    <section class="metrics section-shell reveal" aria-label="Indicadores de la tienda">
+      <article><strong>9+</strong><span>Áreas del súper</span></article>
+      <article><strong>30+</strong><span>Productos base</span></article>
+      <article><strong>24</strong><span>Fotos reales integradas</span></article>
+      <article><strong>4</strong><span>Métodos de pago</span></article>
+    </section>
+
+    <section class="category-showcase section-shell reveal" aria-labelledby="areas-title">
+      <div class="section-heading">
+        <span class="eyebrow">Compra por área</span>
+        <h2 id="areas-title">Todo el súper en una experiencia visual clara y sencilla.</h2>
+        <p>Áreas listas para filtrar: carnicería, salchichonería, lácteos, abarrotes, frutas, bebidas, limpieza y más.</p>
+      </div>
+      <div class="area-cards" id="areaCards"></div>
+    </section>
+
+    <section class="services section-shell reveal" id="servicios" aria-labelledby="services-title">
+      <div class="section-heading light">
+        <span class="eyebrow">Servicios</span>
+        <h2 id="services-title">Compra digital con operación local.</h2>
+      </div>
+      <div class="service-grid">
+        <article>
+          <span class="service-icon">01</span>
+          <h3>Recoge en tienda</h3>
+          <p>El cliente puede armar su carrito y pasa por su pedido listo. Menos fila, más venta.</p>
+        </article>
+        <article>
+          <span class="service-icon">02</span>
+          <h3>Envío con costo extra</h3>
+          <p>El checkout suma automáticamente la tarifa de envío cuando el cliente elige domicilio.</p>
+        </article>
+        <article>
+          <span class="service-icon">03</span>
+          <h3>Pago flexible</h3>
+          <p>Efectivo, tarjeta, transferencia y PayPal con campos dinámicos según la opción elegida.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section section-shell reveal" id="galeria" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <span class="eyebrow">Fotos reales</span>
+        <h2 id="gallery-title">La tienda por dentro, llevada a nuestro sitio web.</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="contact-section section-shell reveal" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <span class="eyebrow">Contacto</span>
+        <h2 id="contact-title">Carnes M&M</h2>
+        <p>Supermercado, carnicería y productos para el hogar.</p>
+        <div class="contact-list">
+          <span><strong>Horario:</strong> Lunes a domingo, 7:00 AM - 10:00 PM</span>
+          <span><strong>Ubicación:</strong> 67563, Av. Capitán Alonso de León 17916, Zaragoza, Montemorelos, N.L.</span>
+          <span><strong>Teléfono:</strong> 8261233668</span>
+        </div>
+      </div>
+      <form class="message-form">
+        <label for="contactName">Nombre</label>
+        <input id="contactName" placeholder="Tu nombre" />
+        <label for="contactMessage">Mensaje</label>
+        <textarea id="contactMessage" rows="4" placeholder="Hola, quiero saber si tienen..."></textarea>
+        <button class="btn primary" type="button" id="fakeMessageButton">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">Tu pedido</span>
+        <h2>Carrito M&M</h2>
+      </div>
+      <button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div><span>Envío</span><strong id="cartDelivery">$0.00</strong></div>
+      <div class="total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <a class="btn primary full" href="productos.html#checkout">Continuar al pago</a>
+      <button class="btn ghost-dark full" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div>
+      <strong>Carnes M&M</strong>
+      <p>Supermercado local con experiencia digital de primera.</p>
+    </div>
+  </footer>
+</body>
+</html>

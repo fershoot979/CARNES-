@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo de productos Carnes M&M con filtros, carrito y checkout dinámico." />
+  <title>Carnes M&M | Productos</title>
+  <link rel="icon" href="assets/logo-carnes-mm.png" type="image/png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-page="products">
+  <div class="top-strip">
+    <p>Catálogo digital: busca, filtra, agrega al carrito y elige cómo pagar.</p>
+    <a href="#checkout-section">Finalizar pedido</a>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Carnes M&M inicio">
+        <img src="assets/logo-carnes-mm.png" alt="Logo oficial Carnes M&M" />
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Inicio</a>
+        <a class="active" href="productos.html">Productos</a>
+        <a href="admin.html">Admin</a>
+        <a href="#productos">Catálogo</a>
+        <a href="#checkout-section">Pago</a>
+      </div>
+
+      <button class="cart-button" id="openCart" aria-label="Abrir carrito">
+        <span class="cart-icon" aria-hidden="true">▰</span>
+        <span>Carrito</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero section-shell catalog-hero">
+      <div>
+        <span class="eyebrow">Catálogo inteligente</span>
+        <h1>Productos Carnes M&M</h1>
+        <p>La sección de productos ahora respira más: los filtros viven en una pestaña lateral y el catálogo usa todo el espacio.</p>
+      </div>
+      <div class="page-hero-actions">
+        <button class="btn primary" id="heroOpenCart">Ver carrito</button>
+        <a class="btn ghost-dark" href="admin.html">Agregar mercancía</a>
+      </div>
+    </section>
+
+    <section class="products-section section-shell" id="productos" aria-labelledby="products-title">
+      <div class="section-heading reveal visible">
+        <span class="eyebrow">Compra por búsqueda o área</span>
+        <h2 id="products-title">Más espacio para productos, menos ruido visual.</h2>
+      </div>
+
+      <button class="filter-tab" id="filterTab" type="button" aria-expanded="false" aria-controls="filtersPanel">
+        <span class="filter-tab-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="filter-tab-text">Filtrar compra</span>
+      </button>
+      <div class="filter-backdrop" id="filterBackdrop" hidden></div>
+
+      <div class="catalog-layout">
+        <aside class="filters-panel" id="filtersPanel" aria-label="Filtros del catálogo" aria-hidden="true" inert>
+          <div class="filter-drawer-header">
+            <div>
+              <span class="eyebrow">Búsqueda avanzada</span>
+              <h3>Filtrar compra</h3>
+              <p>Encuentra productos por nombre, área, precio, promociones y disponibilidad.</p>
+            </div>
+            <button class="filter-close" id="closeFilters" type="button" aria-label="Cerrar filtros">×</button>
+          </div>
+
+          <div class="search-box">
+            <label for="searchInput">Buscar producto</label>
+            <input type="search" id="searchInput" placeholder="Ej. costilla, leche, queso..." autocomplete="off" />
+          </div>
+
+          <div class="filter-group">
+            <label for="areaFilter">Área del supermercado</label>
+            <select id="areaFilter">
+              <option value="all">Todas las áreas</option>
+            </select>
+          </div>
+
+          <div class="filter-group two-cols">
+            <div>
+              <label for="minPrice">Precio mín.</label>
+              <input type="number" id="minPrice" placeholder="$0" min="0" />
+            </div>
+            <div>
+              <label for="maxPrice">Precio máx.</label>
+              <input type="number" id="maxPrice" placeholder="$999" min="0" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter">Ordenar por</label>
+            <select id="sortFilter">
+              <option value="recommended">Recomendados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="name-asc">Nombre A-Z</option>
+              <option value="promo">Promociones primero</option>
+            </select>
+          </div>
+
+          <label class="checkline">
+            <input type="checkbox" id="promoFilter" />
+            <span>Solo promociones</span>
+          </label>
+
+          <label class="checkline">
+            <input type="checkbox" id="stockFilter" checked />
+            <span>Solo disponibles</span>
+          </label>
+
+          <button class="btn full" id="clearFilters">Limpiar filtros</button>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="category-tabs reveal visible" id="categoryTabs" role="tablist" aria-label="Categorías"></div>
+          <div class="catalog-status reveal visible">
+            <p><strong id="resultCount">0</strong> productos encontrados</p>
+            <button class="btn compact" id="openCartFromCatalog">Ver carrito</button>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong>No encontramos productos con esos filtros.</strong>
+            <p>Prueba quitando un filtro o busca otra palabra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout-preview section-shell reveal" id="checkout-section" aria-labelledby="checkout-title">
+      <div>
+        <span class="eyebrow">Checkout mejorado</span>
+        <h2 id="checkout-title">Primero eliges el método de pago, después aparecen sus campos.</h2>
+        <p>Efectivo, tarjeta, transferencia o PayPal. Cada opción muestra exactamente lo que el cliente necesita llenar.</p>
+      </div>
+      <button class="btn primary" id="checkoutPreviewButton">Abrir checkout</button>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">Tu pedido</span>
+        <h2>Carrito M&M</h2>
+      </div>
+      <button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div><span>Envío</span><strong id="cartDelivery">$0.00</strong></div>
+      <div class="total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn primary full" id="checkoutButton">Continuar al pago</button>
+      <button class="btn ghost-dark full" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <dialog class="product-dialog" id="productDialog">
+    <button class="icon-button dialog-close" id="closeProductDialog" aria-label="Cerrar vista de producto">×</button>
+    <div id="productDialogContent"></div>
+  </dialog>
+
+  <dialog class="checkout-dialog" id="checkoutDialog">
+    <button class="icon-button dialog-close" id="closeCheckoutDialog" aria-label="Cerrar checkout">×</button>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="checkout-heading">
+        <span class="eyebrow">Finalizar pedido</span>
+        <h2>Entrega y pago</h2>
+        <p>Elige entrega, después el método de pago. Los campos cambian dependiendo de tu opción.</p>
+      </div>
+
+      <fieldset>
+        <legend>1. Entrega</legend>
+        <label class="radio-card">
+          <input type="radio" name="deliveryMode" value="pickup" checked />
+          <span><strong>Recoger en tienda</strong><small>Sin costo extra</small></span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="deliveryMode" value="delivery" />
+          <span><strong>Envío a domicilio</strong><small>Costo extra configurable</small></span>
+        </label>
+      </fieldset>
+
+      <div class="delivery-address" id="deliveryAddress" hidden>
+        <label for="addressInput">Dirección de entrega</label>
+        <textarea id="addressInput" rows="3" placeholder="Calle, número, colonia, referencias..."></textarea>
+      </div>
+
+      <fieldset>
+        <legend>2. Método de pago</legend>
+        <div class="payment-options">
+          <label class="radio-card payment-card">
+            <input type="radio" name="paymentMode" value="cash" checked />
+            <span><strong>Efectivo</strong><small>Paga en tienda o al recibir</small></span>
+          </label>
+          <label class="radio-card payment-card">
+            <input type="radio" name="paymentMode" value="card" />
+            <span><strong>Tarjeta</strong><small>Crédito o débito</small></span>
+          </label>
+          <label class="radio-card payment-card">
+            <input type="radio" name="paymentMode" value="transfer" />
+            <span><strong>Transferencia</strong><small>Referencia y comprobante</small></span>
+          </label>
+          <label class="radio-card payment-card">
+            <input type="radio" name="paymentMode" value="paypal" />
+            <span><strong>PayPal</strong><small>Correo de cuenta</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <section class="payment-panel active" id="cashFields" data-payment-panel="cash">
+        <h3>Pago en efectivo</h3>
+        <p>Confirma con cuánto pagarás para preparar cambio si es necesario.</p>
+        <div class="two-cols">
+          <div>
+            <label for="cashAmount">Pagaré con</label>
+            <input id="cashAmount" type="number" min="0" step="0.01" placeholder="Ej. 500" />
+          </div>
+          <div>
+            <label for="cashPlace">Lugar de pago</label>
+            <select id="cashPlace">
+              <option value="store">En tienda</option>
+              <option value="delivery">Al recibir envío</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="payment-panel" id="cardFields" data-payment-panel="card" hidden>
+        <h3>Tarjeta crédito/débito</h3>
+        <div>
+          <label for="cardName">Nombre en tarjeta</label>
+          <input id="cardName" placeholder="Nombre completo" />
+        </div>
+        <div>
+          <label for="cardNumber">Número de tarjeta</label>
+          <input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" />
+        </div>
+        <div class="two-cols">
+          <div>
+            <label for="cardExp">Vencimiento</label>
+            <input id="cardExp" placeholder="MM/AA" maxlength="5" />
+          </div>
+          <div>
+            <label for="cardCvv">CVV</label>
+            <input id="cardCvv" placeholder="123" maxlength="4" inputmode="numeric" />
+          </div>
+        </div>
+      </section>
+
+      <section class="payment-panel" id="transferFields" data-payment-panel="transfer" hidden>
+        <h3>Transferencia bancaria</h3>
+        <p>El pedido queda en revisión hasta confirmar el comprobante.</p>
+        <div class="bank-box">
+          <span>Cuenta destino demo</span>
+          <strong>Banco M&M · CLABE 000 000 000000000000</strong>
+          <small>Cambia estos datos por los reales del negocio.</small>
+        </div>
+        <div class="two-cols">
+          <div>
+            <label for="transferName">Nombre del titular que transfiere</label>
+            <input id="transferName" placeholder="Nombre completo" />
+          </div>
+          <div>
+            <label for="transferRef">Folio o referencia</label>
+            <input id="transferRef" placeholder="Ej. 938201" />
+          </div>
+        </div>
+        <div>
+          <label for="transferFile">Comprobante</label>
+          <input id="transferFile" type="file" accept="image/*,.pdf" />
+        </div>
+      </section>
+
+      <section class="payment-panel" id="paypalFields" data-payment-panel="paypal" hidden>
+        <h3>PayPal</h3>
+        <div>
+          <label for="paypalEmail">Correo de PayPal</label>
+          <input id="paypalEmail" type="email" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="paypal-note">
+          <strong>PayPal Checkout</strong>
+        </div>
+      </section>
+
+      <div class="customer-fields">
+        <div>
+          <label for="customerName">Nombre del cliente</label>
+          <input id="customerName" required placeholder="Nombre completo" />
+        </div>
+        <div>
+          <label for="customerPhone">Teléfono</label>
+          <input id="customerPhone" required placeholder="10 dígitos" />
+        </div>
+      </div>
+
+      <div class="checkout-total">
+        <div><span>Productos</span><strong id="checkoutItemsCount">0</strong></div>
+        <div><span>Pago</span><strong id="checkoutPaymentLabel">Efectivo</strong></div>
+        <div><span>Total</span><strong id="checkoutTotal">$0.00</strong></div>
+      </div>
+
+      <button class="btn primary full" type="submit">Confirmar pedido</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div>
+      <strong>Carnes M&M</strong>
+      <p>Catálogo, carrito y pagos organizados.</p>
+    </div>
+  </footer>
+</body>
+</html>
